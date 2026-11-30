@@ -61,3 +61,42 @@ marks
   .then((res) => {
     console.log(res);
   });
+
+let order = new Promise((resolve, reject) => {
+  resolve("order palced");
+});
+
+order.then((data) => {
+  console.log(data);
+});
+
+order.finally(() => {
+  console.log("thanks you");
+});
+
+let login = new Promise((resolve, reject) => {
+  reject("login failed");
+});
+
+login
+  .catch((data) => {
+    console.log(data);
+  })
+  .finally(() => {
+    console.log("login process completed");
+  });
+
+let loaded = new Promise((resolve, reject) => {
+  resolve("data laoded ");
+});
+
+loaded
+  .then((data) => {
+    console.log(data);
+  })
+  .catch(() => {
+    console.log("failed");
+  })
+  .finally(() => {
+    console.log("request completed");
+  });
