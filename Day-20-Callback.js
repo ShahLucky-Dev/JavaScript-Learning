@@ -42,3 +42,26 @@ function course(callback) {
 }
 
 course(student);
+
+function orderFood() {
+  console.log("food deleverd");
+}
+
+function Prep(callback) {
+  callback();
+
+  console.log("food is preparing");
+}
+
+Prep(orderFood);
+
+function payment() {
+  console.log("payment succefull ");
+}
+
+function conf(callback) {
+  callback();
+  console.log("order confirm");
+}
+
+conf(payment);
