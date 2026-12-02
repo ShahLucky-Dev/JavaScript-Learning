@@ -19,10 +19,36 @@ btn.addEventListener("click", () => {
 });
 */
 
-let btn = document.getElementById("btn");
+/*let btn = document.getElementById("btn");
 
 let message = document.getElementById("message");
 
 btn.addEventListener("click", () => {
   message.innerText = "button was clicked";
+});*/
+
+//css
+
+let message = document.getElementById("message");
+
+// message.style.color = "blue";
+
+// message.style.fontSize = "30px";
+
+// message.style.backgroundColor = "lightgrey";
+
+let btn = document.getElementById("btn");
+
+// let heading = document.getElementById("heading");
+
+// btn.addEventListener("click", () => {
+//   heading.style.color = "green";
+//   heading.style.fontSize = "35px";
+//   heading.style.backgroundColor = "yellow";
+// });
+
+btn.addEventListener("click", () => {
+  message.style.color = "red";
+  message.style.fontSize = "25px";
+  message.style.fontWeight = "bold";
 });
