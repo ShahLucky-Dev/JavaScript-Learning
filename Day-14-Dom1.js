@@ -37,7 +37,7 @@ let message = document.getElementById("message");
 
 // message.style.backgroundColor = "lightgrey";
 
-let btn = document.getElementById("btn");
+/*let btn = document.getElementById("btn");
 
 // let heading = document.getElementById("heading");
 
@@ -51,4 +51,19 @@ btn.addEventListener("click", () => {
   message.style.color = "red";
   message.style.fontSize = "25px";
   message.style.fontWeight = "bold";
+});*/
+
+let btn = document.getElementById("btn");
+let heading = document.getElementById("heading");
+
+btn.addEventListener("click", () => {
+  heading.classList.add("big");
+});
+
+btn.addEventListener("click", () => {
+  heading.classList.remove("big");
+});
+
+btn.addEventListener("click", () => {
+  heading.classList.toggle("big");
 });
