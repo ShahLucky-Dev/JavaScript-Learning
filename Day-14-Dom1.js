@@ -53,7 +53,7 @@ btn.addEventListener("click", () => {
   message.style.fontWeight = "bold";
 });*/
 
-let btn = document.getElementById("btn");
+/*let btn = document.getElementById("btn");
 let heading = document.getElementById("heading");
 
 btn.addEventListener("click", () => {
@@ -66,4 +66,12 @@ btn.addEventListener("click", () => {
 
 btn.addEventListener("click", () => {
   heading.classList.toggle("big");
+});*/
+
+btn.addEventListener("click", () => {
+  if (username.value === "") {
+    result.innerText = "please enter your name";
+  } else {
+    result.textContent = username.value;
+  }
 });
