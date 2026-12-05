@@ -75,3 +75,21 @@ btn.addEventListener("click", () => {
     result.textContent = username.value;
   }
 });
+
+let btn = document.getElementById("btn");
+let ul = document.getElementById("list");
+let count = 0;
+
+btn.addEventListener("click", () => {
+  count++;
+  let li = document.createElement("li");
+
+  li.innerText = "item" + count;
+
+  ul.appendChild(li);
+});
+
+let message = document.getElementById("message");
+btn.addEventListener("click", () => {
+  message.remove();
+});
