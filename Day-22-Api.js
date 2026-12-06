@@ -80,7 +80,7 @@ btn.addEventListener("click", () => {
   getUser();
 });*/
 
-let btn = document.getElementById("btn");
+/*let btn = document.getElementById("btn");
 let product = document.getElementById("product");
 async function getProduct() {
   try {
@@ -103,4 +103,55 @@ async function getProduct() {
 btn.addEventListener("click", () => {
   product.innerText = "Loading...";
   getProduct();
+});
+*/
+
+let btn = document.getElementById("btn");
+let inp = document.getElementById("search");
+let divUser = document.getElementById("user");
+
+let allUser = [];
+
+async function getUser() {
+  try {
+    let response = await fetch("https://jsonplaceholder.typicode.com/users");
+
+    if (!response.ok) {
+      throw new Error("Api failed");
+    }
+
+    let data = await response.json();
+
+    allUser = data;
+
+    showUsers(allUser);
+  } catch (error) {
+    divUser.innerText = "Something went wrong";
+  }
+}
+
+function showUsers(users) {
+  divUser.innerText = "";
+
+  users.forEach((user) => {
+    let para = document.createElement("p");
+
+    para.innerText = user.name;
+
+    divUser.appendChild(para);
+  });
+}
+
+inp.addEventListener("input", () => {
+  let newUser = allUser.filter((user) => {
+    return user.name.toLowerCase().includes(inp.value.toLowerCase());
+  });
+
+  showUsers(newUser);
+});
+
+btn.addEventListener("click", () => {
+  divUser.innerText = "Loading...";
+
+  getUser();
 });
