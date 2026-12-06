@@ -2,6 +2,8 @@
 // let ans = document.querySelector(".text");
 // let btn = document.getElementById("btn");
 
+// const { createElement } = require("react");
+
 // const getdata = async () => {
 //   console.log("getting data");
 //   let response = await fetch(url);
@@ -13,7 +15,7 @@
 
 // btn.addEventListener("click", getdata);
 
-let list = document.getElementById("list");
+/*let list = document.getElementById("list");
 
 fetch("https://jsonplaceholder.typicode.com/users")
   .then((response) => response.json())
@@ -24,4 +26,81 @@ fetch("https://jsonplaceholder.typicode.com/users")
       li.innerText = user.name;
       list.appendChild(li);
     });
+  });*/
+
+/*let btn = document.getElementById("btn");
+let userDiv = document.getElementById("user");
+
+async function getUser() {
+  let response = await fetch("https://jsonplaceholder.typicode.com/users");
+  let data = await response.json();
+  data.forEach((user) => {
+    let list = document.createElement("p");
+    list.innerText = user.name;
+    userDiv.appendChild(list);
   });
+  console.log(data);
+}
+btn.addEventListener("click", () => {
+  getUser();
+});*/
+
+/*async function getData() {
+  try {
+    let response = await fetch("https://jsonplaceholder.typicode.com/users");
+    let data = await response.json();
+    if (!response.ok) {
+      throw new Error("Api failed");
+    }
+    console.log(data);
+  } catch (error) {
+    console.log("something went wrong");
+  }
+}
+
+getData();*/
+// wrong code..................................................
+/*let btn = document.getElementById("btn");
+let userDiv = document.getElementById("user");
+let para = document.createElement("p");
+async function getUser() {
+  try {
+    let response = await fetch("https://jsonplaceholder.typicode.com/users");
+    if (!response.ok) {
+      throw new Error("Api failed");
+    }
+    let data = await response.json();
+  } catch (error) {
+    console.log(error.message);
+  }
+}
+btn.addEventListener("click", () => {
+  userDiv.innerText = "Loading..";
+  userDiv.forEach
+  getUser();
+});*/
+
+let btn = document.getElementById("btn");
+let product = document.getElementById("product");
+async function getProduct() {
+  try {
+    let response = await fetch("https://fakestoreapi.com/products");
+    if (!response.ok) {
+      throw new Error("Api failed");
+    }
+    let data = await response.json();
+    product.innerText = "";
+    data.forEach((item) => {
+      let para = document.createElement("p");
+      para.innerText = item.title + "-$" + item.price;
+      product.appendChild(para);
+    });
+  } catch (error) {
+    product.innerText = "something went wrong";
+  }
+}
+
+btn.addEventListener("click", () => {
+  product.innerText = "Loading...";
+  getProduct();
+});

@@ -29,7 +29,7 @@ btn.addEventListener("click", () => {
 
 //css
 
-let message = document.getElementById("message");
+//let message = document.getElementById("message");
 
 // message.style.color = "blue";
 
